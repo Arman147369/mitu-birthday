@@ -9,6 +9,8 @@
 :root{--pink:#f5c8e3;--lav:#d9ceff;--deep:#865f9e;--ink:#594568;--paper:#fffaff}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:linear-gradient(140deg,#fff0f7,#eeeaff 52%,#fce9f5);min-height:100vh;overflow-x:hidden}
+body.feature-mode main>section:not(#featurePanel),body.feature-mode footer{display:none!important}
+body.feature-mode #featurePanel{display:block!important;min-height:65vh;margin-top:28px}
 button{font:inherit;cursor:pointer;color:inherit}
 button:focus-visible{outline:3px solid #986bb1;outline-offset:3px}
 #sky,#effects{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
@@ -77,7 +79,7 @@ footer{text-align:center;font:12px Arial,sans-serif;color:#9a82a8;padding:15px}
 <section class="panel">
 <div class="kicker">Explore your surprises</div><h2>17 little moments of magic</h2>
 <p>Tap any card to open its surprise. You can explore them in any order. ♡</p>
-<div class="grid">
+<div class="grid" id="featureGrid">
 <button class="tile" onclick="openFeature('music')"><span class="emoji">🎵</span><strong>Birthday Music</strong><small>A little original melody</small></button>
 <button class="tile" onclick="openFeature('candle')"><span class="emoji">🕯️</span><strong>Make a Wish</strong><small>Blow out the candles</small></button>
 <button class="tile" onclick="openFeature('secret')"><span class="emoji">🔐</span><strong>Secret Message</strong><small>A note just for you</small></button>
@@ -114,7 +116,7 @@ footer{text-align:center;font:12px Arial,sans-serif;color:#9a82a8;padding:15px}
 </main>
 <script>
 const $=id=>document.getElementById(id);
-let audioCtx=null,musicTimer=null,musicOn=false,quizDone=false,score=0,heartTimer=null;
+let audioCtx=null,musicTimer=null,musicOn=false,quizDone=false,score=0,heartTimer=null,currentFeature='';\nconst featureOrder=['music','candle','secret','fireworks','magic','random','final','scratch','jar','quiz','stars','cookie','garden','compliments','door','game','certificate'];
 const wishes=[
 "May every little thing you hope for find its way to you. ♡",
 "May your days be soft, bright, and full of reasons to smile.",
@@ -127,7 +129,7 @@ const wishes=[
 ];
 const compliments=["Your smile can brighten an ordinary day.","You have a lovely way of being you.","Your kindness matters more than you know.","You deserve good things and gentle days.","Your dreams are worth believing in.","You bring your own kind of sparkle.","The world is better with your laughter in it.","You are wonderfully unique.","Your presence can make moments feel special.","You deserve to feel appreciated.","Your hopeful heart is a lovely thing.","You have so much potential ahead of you.","You make ordinary moments memorable.","Your happiness matters.","Keep being curious and brave.","You deserve peaceful mornings.","Your ideas and dreams have value.","You are stronger than you think.","May you always feel loved and supported.","Keep shining in your own way."];
 function showLetter(){$('mainLetter').classList.toggle('hidden');if(!$('mainLetter').classList.contains('hidden'))$('mainLetter').scrollIntoView({behavior:'smooth',block:'center'});}
-function openFeature(which){$('featurePanel').classList.remove('hidden');$('featureTitle').textContent='';$('featureBody').innerHTML='';const p=$('featureBody');
+function openFeature(which){currentFeature=which;document.body.classList.add('feature-mode');$('featurePanel').classList.remove('hidden');$('featureTitle').textContent='';$('featureBody').innerHTML='';const p=$('featureBody');
 const add=(tag,txt,cls)=>{let e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;p.append(e);return e};
 const btn=(txt,fn)=>{let b=add('button',txt,'primary');b.onclick=fn;return b};
 const output=()=>add('div','','output');
@@ -160,9 +162,17 @@ case'door':$('featureTitle').textContent='The Magic Door 🚪';let door=add('div
 case'game':$('featureTitle').textContent='Catch the Hearts 💞';add('p','Tap falling hearts to collect points. Play for 15 seconds!');let scoreText=add('h3','Score: 0');let zone=add('div','','');zone.id='heartzone';let start=btn('START GAME',()=>{if(heartTimer)clearInterval(heartTimer);score=0;scoreText.textContent='Score: 0';zone.innerHTML='';let end=Date.now()+15000;heartTimer=setInterval(()=>{if(Date.now()>end){clearInterval(heartTimer);heartTimer=null;zone.innerHTML+='';scoreText.textContent='Time! Final score: '+score+' 💗';return}let h=document.createElement('button');h.className='catch';h.textContent='💗';h.style.left=Math.random()*88+'%';h.style.animationDuration='2.8s';h.onclick=()=>{score++;scoreText.textContent='Score: '+score;h.remove()};zone.append(h);setTimeout(()=>h.remove(),2900)},450)});break;
 case'certificate':$('featureTitle').textContent='A Special Birthday Certificate 🏆';let cert=add('div','','certificate');cert.innerHTML='<div class="kicker">Officially Wonderful</div><div style="font-size:45px">🏆</div><h2>Birthday Star</h2><p>This certificate is lovingly presented to</p><h1 style="font-size:42px">Mitu ♡</h1><p>For being uniquely you and making the world a little brighter.</p><b>Happy Birthday!</b><p>✦ Pink skies • Lavender dreams • Endless wishes ✦</p>';btn('PRINT / SAVE CERTIFICATE',()=>window.print());break;
 }
+const nav=document.createElement('div');
+nav.style.cssText='display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:18px auto 4px';
+const idx=featureOrder.indexOf(which);
+const prev=document.createElement('button');prev.className='soft';prev.textContent='← Previous';
+prev.onclick=()=>openFeature(featureOrder[(idx-1+featureOrder.length)%featureOrder.length]);
+const next=document.createElement('button');next.className='primary';next.textContent='Next Surprise →';
+next.onclick=()=>openFeature(featureOrder[(idx+1)%featureOrder.length]);
+nav.append(prev,next);p.append(nav);
 $('featurePanel').scrollIntoView({behavior:'smooth',block:'start'});
 }
-function closeFeature(){$('featurePanel').classList.add('hidden');$('featurePanel').scrollIntoView({behavior:'smooth',block:'center'});}
+function closeFeature(){document.body.classList.remove('feature-mode');$('featurePanel').classList.add('hidden');$('featureGrid').scrollIntoView({behavior:'smooth',block:'start'});}
 function burst(count=35){const box=$('effects');for(let i=0;i<count;i++){let e=document.createElement('span');e.textContent=['✦','♡','✧','✿','🎉'][Math.floor(Math.random()*5)];e.style.cssText=`position:absolute;left:${Math.random()*100}%;top:${Math.random()*75}%;font-size:${14+Math.random()*24}px;color:${['#d98fc2','#9c83ce','#f2b7d7'][i%3]};transition:transform 1.8s ease,opacity 1.8s ease`;box.append(e);requestAnimationFrame(()=>{e.style.transform=`translate(${(Math.random()-.5)*180}px,${(Math.random()-.5)*220}px) rotate(180deg)`;e.style.opacity='0'});setTimeout(()=>e.remove(),1900)}}
 function startFloaters(){const box=$('effects');for(let i=0;i<16;i++){let e=document.createElement('span');e.className='float';e.textContent=['♡','🎈','✧','🌸','🦋'][i%5];e.style.left=Math.random()*100+'%';e.style.animationDuration=(7+Math.random()*7)+'s';e.style.fontSize=(18+Math.random()*18)+'px';box.append(e);setTimeout(()=>e.remove(),15000)}}
 function toggleMusic(){if(musicOn){if(musicTimer)clearInterval(musicTimer);musicTimer=null;musicOn=false;$('musicBtn').textContent='♫ Play birthday music';return}try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();audioCtx.resume();musicOn=true;$('musicBtn').textContent='♫ Pause birthday music';let notes=[523.25,659.25,783.99,659.25,587.33,698.46,783.99,1046.5],i=0;const play=()=>{if(!musicOn)return;let osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=notes[i++%notes.length];gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.08,audioCtx.currentTime+.04);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.42);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.44)};play();musicTimer=setInterval(play,480)}catch(e){$('musicBtn').textContent='Music unavailable in this browser'}}
