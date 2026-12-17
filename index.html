@@ -1,221 +1,281 @@
-<!doctype html>
-<html lang="en">
+
+<!DOCTYPE html>
+<html lang="bn">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f8e4f5">
-<title>Mitu's Magical Birthday World ♡</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>মিতুর জন্য জন্মদিনের উপহার</title>
 <style>
-:root{--pink:#f5c8e3;--lav:#d9ceff;--deep:#865f9e;--ink:#594568;--paper:#fffaff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:linear-gradient(140deg,#fff0f7,#eeeaff 52%,#fce9f5);min-height:100vh;overflow-x:hidden}
-body.feature-mode main>section:not(#featurePanel),body.feature-mode footer{display:none!important}
-body.feature-mode #featurePanel{display:block!important;min-height:65vh;margin-top:28px}
-button{font:inherit;cursor:pointer;color:inherit}
-button:focus-visible{outline:3px solid #986bb1;outline-offset:3px}
-#sky,#effects{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-.star{position:absolute;color:#fff;font-size:13px;animation:twinkle 2.4s infinite alternate}
-@keyframes twinkle{to{opacity:.2;transform:scale(.65)}}
-.float{position:absolute;bottom:-55px;animation:rise linear forwards;opacity:.85}
-@keyframes rise{to{transform:translateY(-115vh) rotate(28deg);opacity:0}}
-header,main,footer{position:relative;z-index:1}
-header{max-width:900px;margin:auto;padding:22px 16px 4px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-size:17px;font-weight:bold;color:#8e6aa0}
-.music{border:1px solid #fff;background:#ffffffb8;border-radius:99px;padding:10px 14px;font:13px Arial,sans-serif}
-main{max-width:900px;margin:auto;padding:12px 16px 60px}
-.hero,.panel{background:#ffffffd9;border:1px solid #fff;border-radius:28px;box-shadow:0 16px 48px #9a79b526;backdrop-filter:blur(8px);padding:30px 22px;text-align:center;margin:18px 0}
-.hero{padding:42px 22px}
-.kicker{letter-spacing:.2em;text-transform:uppercase;font:600 10px Arial,sans-serif;color:#a276a7}
-h1{font-size:clamp(42px,10vw,76px);line-height:1.02;margin:16px 0;color:#986ca9}
-h2{font-size:clamp(26px,6vw,38px);color:#8a65a2;margin:8px 0 14px}
-h3{font-size:22px;color:#89649e;margin:8px 0}
-p{font-size:17px;line-height:1.65;margin:10px auto;max-width:650px}
-.primary,.soft{border:0;border-radius:999px;padding:13px 20px;background:linear-gradient(100deg,#e9b7d7,#c9bfff);font-weight:bold;box-shadow:0 7px 20px #b18cbe35;margin:7px 4px}
-.soft{background:#f5e8f5;box-shadow:none;font-weight:normal}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
-.tile{background:#fffaffd9;border:1px solid #fff;border-radius:20px;padding:17px 12px;text-align:center;min-height:116px;box-shadow:0 8px 25px #9a79b51a}
-.tile .emoji{font-size:30px;display:block;margin-bottom:7px}
-.tile strong{display:block;color:#76578e;font-size:16px}
-.tile small{display:block;font:12px Arial,sans-serif;color:#987fa5;margin-top:5px}
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:'Hind Siliguri',sans-serif;
+ color:#713b70;text-align:center;overflow-x:hidden;
+ background:linear-gradient(135deg,#ffe0f0,#e9dcff,#fff0f7);
+ min-height:100vh;
+}
+button{font-family:inherit;cursor:pointer}
+.container{max-width:850px;margin:auto;padding:22px 15px 50px}
+h1{color:#c04491;text-shadow:2px 3px 5px #fff;font-size:clamp(27px,6vw,42px)}
+h2{color:#bd4b99}
+p{font-size:18px;line-height:1.9}
+.hero{padding:20px 10px}
+.gift-scene{height:230px;display:flex;justify-content:center;align-items:center;perspective:800px}
+.gift{position:relative;width:150px;height:120px;transform-style:preserve-3d;animation:float 3s infinite ease-in-out;cursor:pointer}
+.gift-box{
+ position:absolute;bottom:0;width:150px;height:100px;
+ background:linear-gradient(135deg,#ff5ca8,#d92d82);
+ border:3px solid #fff;border-radius:8px;
+ box-shadow:0 18px 25px #a94d8b66;
+}
+.gift-box:before{content:"";position:absolute;left:58px;width:25px;height:100%;background:#ffe16b}
+.gift-lid{
+ position:absolute;top:15px;left:-10px;width:170px;height:30px;
+ border-radius:7px;background:linear-gradient(135deg,#ff8ac4,#e83d94);
+ border:3px solid white;transform-origin:left bottom;
+ transition:transform 1s;z-index:2;
+}
+.gift-lid:before{content:"";position:absolute;left:68px;width:25px;height:100%;background:#ffe16b}
+.gift.open .gift-lid{transform:rotateX(125deg) translateY(-25px) translateZ(35px)}
+.bow{position:absolute;top:-10px;left:50px;width:50px;height:30px;z-index:3}
+.bow:before,.bow:after{content:"";position:absolute;width:28px;height:24px;border:8px solid #ffe16b;border-radius:50% 50% 0 50%;transform:rotate(25deg)}
+.bow:after{left:20px;transform:scaleX(-1) rotate(25deg)}
+@keyframes float{50%{transform:translateY(-15px) rotateY(8deg)}}
+.primary,.back,.navbtn{
+ border:0;border-radius:25px;padding:12px 23px;margin:8px;
+ color:white;font-size:17px;font-weight:bold;
+ background:linear-gradient(135deg,#ff69ae,#a66bdf);
+ box-shadow:0 6px 15px #9a4e9b55;
+}
+.primary:active,.navbtn:active{transform:scale(.95)}
+.cake-scene{height:190px;display:flex;align-items:end;justify-content:center;margin:10px}
+.cake{position:relative;width:170px;height:100px;background:linear-gradient(#ffb2d6 0 25%,#ff78b7 25% 100%);border-radius:15px 15px 25px 25px;box-shadow:0 12px 15px #a34a8755;transform:perspective(400px) rotateX(-8deg)}
+.cake:before{content:"";position:absolute;top:35px;left:0;width:100%;height:15px;background:#fff0f7;border-radius:50%}
+.candle{position:absolute;top:-48px;left:78px;width:13px;height:48px;background:repeating-linear-gradient(45deg,#fff,#fff 6px,#a875e8 6px,#a875e8 10px);border-radius:4px}
+.flame{position:absolute;top:-25px;left:1px;width:12px;height:20px;background:orange;border-radius:50% 50% 50% 0;transform:rotate(-45deg);animation:flicker .4s infinite alternate;box-shadow:0 0 18px orange}
+@keyframes flicker{to{transform:rotate(-45deg) scale(.7);opacity:.7}}
+.balloon{position:fixed;bottom:-100px;width:35px;height:45px;border-radius:50%;opacity:.65;z-index:-1;animation:rise 12s linear infinite}
+.balloon:after{content:"";position:absolute;left:17px;top:44px;height:35px;border-left:1px solid #b66}
+@keyframes rise{to{transform:translateY(-120vh) rotate(15deg)}}
+#home,#surprise{display:none}
+#home.active,#surprise.active{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;margin-top:25px}
+.card{
+ min-height:115px;padding:18px 10px;border-radius:18px;
+ background:linear-gradient(145deg,#fff,#fce0f1);
+ box-shadow:7px 8px 15px #b57ba655,-5px -5px 12px #fff;
+ border:1px solid #fff;cursor:pointer;
+ transition:.3s;transform:perspective(500px) rotateX(2deg);
+}
+.card:hover{transform:perspective(500px) rotateY(8deg) translateY(-7px);box-shadow:0 15px 25px #a94d8b55}
+.card .emoji{font-size:30px;display:block;margin-bottom:5px}
+#surprise{
+ background:#ffffffbd;border:2px solid white;border-radius:25px;
+ padding:25px 18px;margin:25px auto;max-width:650px;
+ box-shadow:0 15px 35px #9d6a9d44;
+ animation:appear .5s ease;
+}
+@keyframes appear{from{opacity:0;transform:translateY(20px) scale(.95)}to{opacity:1;transform:none}}
+.bigemoji{font-size:65px;animation:float 3s infinite}
 .hidden{display:none!important}
-.output{background:#fff6fc;border:1px solid #f0d7eb;border-radius:18px;padding:18px;margin:15px auto;max-width:620px;min-height:58px;line-height:1.7}
-.bigemoji{font-size:76px;margin:10px}
-.letter{text-align:left;line-height:1.85;font-size:17px;background:#fff8fd;border:1px solid #f0d7eb;border-radius:18px;padding:22px;max-width:620px;margin:16px auto}
-.candle{font-size:62px;display:inline-block;transition:transform .4s,opacity .4s}
-.candle.off{opacity:.35;transform:scale(.85)}
-#scratch{width:min(100%,500px);height:150px;border-radius:18px;border:2px dashed #d6b9df;background:linear-gradient(135deg,#e8c5e7,#d5caff);touch-action:none;display:block;margin:14px auto}
-.jar{font-size:74px;cursor:pointer;display:inline-block;transition:transform .2s}.jar:active{transform:scale(.92)}
-.quizopt{display:block;width:100%;max-width:460px;margin:8px auto;padding:12px;border:1px solid #ead6ed;border-radius:14px;background:#fff}
-#heartzone{height:230px;position:relative;overflow:hidden;background:#fff6fc;border-radius:18px;border:1px solid #f0d7eb;max-width:600px;margin:12px auto}
-.catch{position:absolute;border:0;background:none;font-size:28px;animation:drop 4s linear forwards}
-@keyframes drop{from{top:-40px}to{top:240px}}
-.certificate{border:7px double #d6b2d9;border-radius:18px;padding:25px;background:#fffafd;max-width:600px;margin:15px auto}
-footer{text-align:center;font:12px Arial,sans-serif;color:#9a82a8;padding:15px}
-@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero,.panel{padding:36px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
-
-/* 3D birthday upgrade */
-.hero{perspective:1000px;overflow:hidden}
-.gift-stage{height:190px;display:grid;place-items:center;perspective:900px;margin:8px auto 18px}
-.gift3d{position:relative;width:112px;height:112px;transform-style:preserve-3d;animation:giftFloat 3.2s ease-in-out infinite;cursor:pointer}
-.gift3d .gift-base{position:absolute;left:8px;top:38px;width:96px;height:78px;background:linear-gradient(135deg,#f7b9dc,#d58fc4);border:2px solid #fff2fb;transform:rotateX(-8deg) rotateY(0deg);box-shadow:0 18px 28px #9a6fa044}
-.gift3d .gift-lid{position:absolute;left:2px;top:25px;width:108px;height:23px;background:linear-gradient(135deg,#f9d4eb,#bd9ce9);border:2px solid #fff4fb;transform:translateZ(9px);transform-origin:center bottom;box-shadow:0 5px 12px #80558b35}
-.gift3d .gift-ribbon-v{position:absolute;left:48px;top:26px;width:18px;height:90px;background:linear-gradient(90deg,#fff0a8,#fff9d8,#e9b8dc);transform:translateZ(3px)}
-.gift3d .gift-ribbon-h{position:absolute;left:8px;top:67px;width:96px;height:15px;background:linear-gradient(#fff5c9,#e8b7dc);transform:translateZ(5px)}
-.gift3d .bow{position:absolute;left:35px;top:5px;width:42px;height:28px;border:9px solid #e7a9d0;border-radius:80% 20% 80% 20%;transform:rotate(-24deg) translateZ(15px);filter:drop-shadow(0 3px 2px #96628b55)}
-.gift3d .bow:after{content:"";position:absolute;width:35px;height:25px;border:9px solid #d5b7f0;border-radius:20% 80% 20% 80%;left:14px;top:-8px;transform:rotate(45deg)}
-.gift3d.opened .gift-lid{animation:lidOpen .9s forwards}
-.gift3d.opened .bow{animation:bowPop .8s forwards}
-@keyframes giftFloat{0%,100%{transform:translateY(0) rotateY(-12deg) rotateX(5deg)}50%{transform:translateY(-12px) rotateY(12deg) rotateX(-4deg)}}
-@keyframes lidOpen{to{transform:translate3d(0,-62px,35px) rotateX(-35deg) rotateZ(-12deg)}}
-@keyframes bowPop{to{transform:translate3d(0,-70px,50px) rotate(35deg) scale(1.25);opacity:0}}
-.cake3d{position:relative;width:180px;height:145px;margin:12px auto 20px;perspective:700px}
-.cake3d .cake-top{position:absolute;left:25px;top:48px;width:130px;height:42px;border-radius:50%;background:linear-gradient(135deg,#fff4fa,#f4c7e4);border:3px solid white;box-shadow:0 8px 0 #d99bc8}
-.cake3d .cake-side{position:absolute;left:25px;top:68px;width:130px;height:48px;background:linear-gradient(90deg,#e6a9d0,#f6cde6,#d99acb);border-radius:0 0 18px 18px;box-shadow:0 12px 18px #9a79b533}
-.cake3d .icing{position:absolute;left:25px;top:65px;width:130px;height:18px;background:#fff4fb;border-radius:50%;z-index:2}
-.cake3d .candle3d{position:absolute;left:86px;top:12px;width:9px;height:42px;border-radius:4px;background:repeating-linear-gradient(135deg,#fff 0 6px,#c9a8e8 6px 12px);z-index:3}
-.cake3d .flame3d{position:absolute;left:82px;top:-8px;width:17px;height:25px;background:radial-gradient(ellipse at 50% 70%,#fff8ae 0 20%,#ffb45f 45%,#ff7c9c 75%);border-radius:50% 50% 45% 45%;filter:drop-shadow(0 0 10px #ffbd68);animation:flicker .45s infinite alternate;z-index:4}
-@keyframes flicker{to{transform:scale(.82) rotate(5deg);opacity:.8}}
-.birthday-orb{display:inline-block;padding:10px 16px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#f3c5e4 45%,#bda7ec 100%);box-shadow:inset -8px -10px 18px #8d65a344,0 12px 25px #a87bb544;transform:rotateX(15deg);animation:orbFloat 3s ease-in-out infinite}
-@keyframes orbFloat{50%{transform:translateY(-9px) rotateX(25deg) rotateY(12deg)}}
-
+#sparkles{position:fixed;inset:0;pointer-events:none;z-index:5}
+footer{padding:30px;color:#a45b91}
 </style>
 </head>
 <body>
-<div id="sky"></div><div id="effects"></div>
-<header><div class="brand">♡ Mitu's Birthday World</div><button class="music" id="musicBtn" onclick="toggleMusic()">♫ Play birthday music</button></header>
-<main>
-<section class="hero" id="top">
-<div class="kicker">A little surprise, made just for you</div>
-<div class="gift-stage"><div class="gift3d" id="heroGift" role="button" tabindex="0" aria-label="Open the 3D birthday gift" onclick="openHeroGift()"><div class="gift-base"></div><div class="gift-lid"></div><div class="gift-ribbon-v"></div><div class="gift-ribbon-h"></div><div class="bow"></div></div></div>
-<h1>Hey, Mitu!</h1>
-<p>Welcome to your own little birthday universe. A few surprises, a lot of warm wishes, and a whole sky full of sparkle are waiting for you.</p>
-<button class="primary" onclick="document.getElementById('birthday').scrollIntoView({behavior:'smooth'})">OPEN YOUR SURPRISE ✨</button>
-<div><span class="soft">pink skies</span><span class="soft">lavender dreams</span><span class="soft">lots of love</span></div>
+<div id="sparkles"></div>
+<div class="container">
+<section id="welcome" class="active">
+ <div class="hero">
+  <h1>শুভ জন্মদিন, মিতু! 🎂</h1>
+  <p>আজকের দিনটা শুধু তোমার জন্য।<br>তোমার জন্য ছোট্ট একটা উপহার সাজিয়েছি।</p>
+  <div class="gift-scene">
+   <div class="gift" id="gift" onclick="openGift()">
+    <div class="gift-lid"></div><div class="bow"></div>
+    <div class="gift-box"></div>
+   </div>
+  </div>
+  <p id="giftHint">🎁 উপহারটি খুলতে বক্সে ক্লিক করো</p>
+  <button class="primary" onclick="openGift()">উপহার খুলুন 💝</button>
+  <div class="cake-scene">
+   <div class="cake"><div class="candle"><div class="flame" id="flame"></div></div></div>
+  </div>
+  <p>তোমার প্রতিটি দিন হোক আনন্দে ভরা ✨</p>
+ </div>
 </section>
 
-<section class="panel" id="birthday">
-<div class="kicker">Today is all about you</div><h1>Happy Birthday<br>Mitu! ♡</h1>
-<p>May your day sparkle as beautifully as you do.</p><div class="cake3d" aria-label="3D birthday cake"><div class="cake-side"></div><div class="cake-top"></div><div class="icing"></div><div class="candle3d"></div><div class="flame3d" id="cakeFlame"></div></div>
-<p>Sending you a sky full of wishes, a heart full of warmth, and a year full of wonderful surprises.</p>
-<button class="primary" onclick="showLetter()">OPEN YOUR LITTLE LETTER 💌</button>
-<div id="mainLetter" class="letter hidden">Dear Mitu,<br><br>Some people make the world feel a little brighter just by being in it. You are one of those people. ♡<br><br>I hope this new chapter brings you peaceful days, genuine smiles, beautiful memories, and dreams that slowly turn into reality.<br><br>Never forget how wonderfully unique you are. Keep shining in your own way, keep smiling, and may happiness find you in the smallest moments as well as the biggest ones.<br><br><b>Happy Birthday, Mitu! 💗</b><br>With warm wishes,<br><b>Someone who thinks you're special</b></div>
+<section id="home">
+ <h1>মিতুর জন্য ১৭টি চমক 💖</h1>
+ <p>যেকোনো একটি কার্ডে ক্লিক করে চমকটি দেখো।</p>
+ <div class="cards" id="cards"></div>
 </section>
 
-<section class="panel">
-<div class="kicker">Explore your surprises</div><h2>17 little moments of magic</h2>
-<p>Tap any card to open its surprise. You can explore them in any order. ♡</p>
-<div class="grid" id="featureGrid">
-<button class="tile" onclick="openFeature('music')"><span class="emoji">🎵</span><strong>Birthday Music</strong><small>A little original melody</small></button>
-<button class="tile" onclick="openFeature('candle')"><span class="emoji">🕯️</span><strong>Make a Wish</strong><small>Blow out the candles</small></button>
-<button class="tile" onclick="openFeature('secret')"><span class="emoji">🔐</span><strong>Secret Message</strong><small>A note just for you</small></button>
-<button class="tile" onclick="openFeature('fireworks')"><span class="emoji">🎆</span><strong>Fireworks</strong><small>Light up your sky</small></button>
-<button class="tile" onclick="openFeature('magic')"><span class="emoji">🦋</span><strong>Magical Effects</strong><small>Hearts, flowers & sparkles</small></button>
-<button class="tile" onclick="openFeature('random')"><span class="emoji">💌</span><strong>Random Wishes</strong><small>A new wish every tap</small></button>
-<button class="tile" onclick="openFeature('final')"><span class="emoji">🎁</span><strong>Grand Surprise</strong><small>One last birthday wish</small></button>
-<button class="tile" onclick="openFeature('scratch')"><span class="emoji">🎀</span><strong>Scratch & Reveal</strong><small>Rub to uncover a note</small></button>
-<button class="tile" onclick="openFeature('jar')"><span class="emoji">🫙</span><strong>Wish Jar</strong><small>Pick a tiny wish</small></button>
-<button class="tile" onclick="openFeature('quiz')"><span class="emoji">🧩</span><strong>Birthday Quiz</strong><small>A fun little question</small></button>
-<button class="tile" onclick="openFeature('stars')"><span class="emoji">⭐</span><strong>Starry Sky</strong><small>Tap to make stars glow</small></button>
-<button class="tile" onclick="openFeature('cookie')"><span class="emoji">🥠</span><strong>Fortune Cookie</strong><small>Open a hopeful message</small></button>
-<button class="tile" onclick="openFeature('garden')"><span class="emoji">🌷</span><strong>Butterfly Garden</strong><small>Make butterflies fly</small></button>
-<button class="tile" onclick="openFeature('compliments')"><span class="emoji">💗</span><strong>20 Compliments</strong><small>Little reasons to smile</small></button>
-<button class="tile" onclick="openFeature('door')"><span class="emoji">🚪</span><strong>Magic Door</strong><small>Step into another surprise</small></button>
-<button class="tile" onclick="openFeature('game')"><span class="emoji">💞</span><strong>Catch the Hearts</strong><small>A tiny mini game</small></button>
-<button class="tile" onclick="openFeature('certificate')"><span class="emoji">🏆</span><strong>Birthday Certificate</strong><small>Your special keepsake</small></button>
+<section id="surprise">
+ <div class="bigemoji" id="sEmoji">💌</div>
+ <h2 id="sTitle"></h2>
+ <p id="sText"></p>
+ <button class="navbtn" onclick="previousSurprise()">⬅ আগেরটি</button>
+ <button class="navbtn" onclick="nextSurprise()">পরেরটি ➜</button>
+ <br>
+ <button class="back" onclick="showHome()">সব চমকে ফিরে যাও</button>
+</section>
+<footer>ভালোবাসা ও শুভকামনায় সাজানো একটি ছোট্ট উপহার 💗</footer>
 </div>
-</section>
-
-<section class="panel hidden" id="featurePanel">
-<div class="kicker">A special little moment</div><h2 id="featureTitle">Surprise</h2><div id="featureBody"></div>
-<button class="soft" onclick="closeFeature()">← Back to all surprises</button>
-</section>
-
-<section class="panel" id="closing">
-<div class="kicker">A wish just for you</div><div class="bigemoji">💗✨🌷</div>
-<h2>Keep shining, Mitu!</h2>
-<p>May life be gentle with you, your laughter stay loud, and your heart always have a reason to smile.</p>
-<p><i>You deserve all the happiness in the world. ♡</i></p>
-<button class="primary" onclick="burst(70);document.getElementById('top').scrollIntoView({behavior:'smooth'})">SEND MORE SPARKLES ✨</button>
-</section>
-<footer>Made with care • A tiny birthday universe for Mitu ♡</footer>
-</main>
 <script>
-const $=id=>document.getElementById(id);
-let audioCtx=null,musicTimer=null,musicOn=false,quizDone=false,score=0,heartTimer=null,currentFeature='';
-const featureOrder=['music','candle','secret','fireworks','magic','random','final','scratch','jar','quiz','stars','cookie','garden','compliments','door','game','certificate'];
-const wishes=[
-"May every little thing you hope for find its way to you. ♡",
-"May your days be soft, bright, and full of reasons to smile.",
-"May you always find beauty in ordinary moments. 🌷",
-"May courage walk beside you and happiness find you often.",
-"May this new chapter be kinder, brighter, and more beautiful.",
-"Never stop being the lovely, one-of-a-kind person you are. 💗",
-"May your dreams grow wings and your heart stay hopeful.",
-"May laughter find you even on the most ordinary days."
+  
+const surprises = [
+ ["💌","গোপন চিঠি","মিতু, তোমার জন্য ছোট্ট একটা কথা—তুমি যেমন, ঠিক তেমনই সুন্দর একজন মানুষ। তোমার হাসি আর সুন্দর মন সবসময় অটুট থাকুক।"],
+ ["🎂","জন্মদিনের শুভেচ্ছা","শুভ জন্মদিন! তোমার জীবনের প্রতিটি সকাল নতুন আশা নিয়ে আসুক। প্রতিটি দিন কাটুক আনন্দ, শান্তি আর সুন্দর মুহূর্তে।"],
+ ["💖","তোমার জন্য কিছু কথা","কিছু মানুষ জীবনে এসে সাধারণ মুহূর্তগুলোও বিশেষ করে তোলে। তুমি তেমনই একজন। তোমার জন্য রইল অনেক শুভকামনা।"],
+ ["🎆","আলোর উৎসব","আজকের রাতটা হোক তারার মতো ঝলমলে। তোমার সব সুন্দর স্বপ্ন একে একে পূরণ হোক।"],
+ ["✨","জাদুর বাক্স","এই বাক্সে কোনো জাদু নেই, আছে শুধু তোমার জন্য একগুচ্ছ শুভকামনা। প্রতিদিন নতুন কিছু শেখো, নতুন আনন্দ খুঁজে পাও।"],
+ ["🎲","আজকের ভাগ্য","আজকের ভাগ্যবাণী: তোমার সামনে অপেক্ষা করছে নতুন আনন্দ, সুন্দর অভিজ্ঞতা আর অনেক হাসির মুহূর্ত!"],
+ ["🎁","বিশেষ উপহার","এই উপহারটি দামি নয়, কিন্তু এর মধ্যে আছে অনেক যত্ন করে সাজানো কিছু সুন্দর মুহূর্ত।"],
+ ["💗","মনের কথা","সবসময় নিজের ওপর বিশ্বাস রেখো। তোমার স্বপ্নগুলোকে সময় দাও। ছোট ছোট পদক্ষেপও একদিন বড় সাফল্য এনে দেয়।"],
+ ["🏺","শুভকামনার জার","তোমার জন্য তিনটি শুভকামনা: সুস্থ থেকো, হাসিখুশি থেকো, আর নিজের স্বপ্নের পথে এগিয়ে চলো।"],
+ ["❓","ছোট্ট কুইজ","আজকের বিশেষ দিনটি কার? উত্তর: মিতুর! 🎉"],
+ ["🌟","তারাভরা আকাশ","আকাশের প্রতিটি তারা যেমন আলাদা, তেমনি প্রতিটি মানুষের মধ্যেও থাকে নিজস্ব সৌন্দর্য। নিজের আলোয় উজ্জ্বল থেকো।"],
+ ["🍬","মিষ্টি মুহূর্ত","জীবনটা মিষ্টি হোক ছোট ছোট আনন্দে। প্রিয় মানুষদের সঙ্গে কাটানো মুহূর্তগুলো হয়ে থাকুক স্মরণীয়।"],
+ ["🌸","ফুলের বাগান","তোমার জীবন ফুলের মতো সুন্দর হোক। প্রতিটি নতুন দিন নিয়ে আসুক নতুন রং, নতুন আশা।"],
+ ["🌷","তোমার সুন্দর গুণ","তোমার হাসি, তোমার আন্তরিকতা আর তোমার নিজস্ব ব্যক্তিত্ব—সবকিছুর জন্য রইল আন্তরিক শুভকামনা।"],
+ ["🚪","নতুন দরজা","নতুন বয়স মানে নতুন সম্ভাবনা। সাহস নিয়ে সামনে এগিয়ে যাও। তোমার জন্য অনেক সুন্দর সুযোগ অপেক্ষা করুক।"],
+ ["🎮","আনন্দের খেলা","আজ কোনো চিন্তা নয়, শুধু আনন্দ! নিজের পছন্দের কাজ করো, হাসো, আর দিনটাকে উপভোগ করো।"],
+ ["🏆","শেষ চমক","মিতু, তোমার জন্মদিনে একটাই কামনা—তোমার জীবন ভরে উঠুক শান্তি, আনন্দ, সাফল্য আর অসংখ্য সুন্দর স্মৃতিতে। শুভ জন্মদিন! ❤️"]
 ];
-const compliments=["Your smile can brighten an ordinary day.","You have a lovely way of being you.","Your kindness matters more than you know.","You deserve good things and gentle days.","Your dreams are worth believing in.","You bring your own kind of sparkle.","The world is better with your laughter in it.","You are wonderfully unique.","Your presence can make moments feel special.","You deserve to feel appreciated.","Your hopeful heart is a lovely thing.","You have so much potential ahead of you.","You make ordinary moments memorable.","Your happiness matters.","Keep being curious and brave.","You deserve peaceful mornings.","Your ideas and dreams have value.","You are stronger than you think.","May you always feel loved and supported.","Keep shining in your own way."];
 
-function openHeroGift(){
-const gift=$('heroGift');
-if(!gift)return;
-gift.classList.toggle('opened');
-burst(45);
-if(gift.classList.contains('opened')){
-setTimeout(()=>{gift.classList.remove('opened');},1800);
-}
+let current = 0;
+
+const cards = document.getElementById("cards");
+const surprise = document.getElementById("surprise");
+const home = document.getElementById("home");
+const welcome = document.getElementById("welcome");
+
+surprises.forEach((item,index)=>{
+ const card=document.createElement("div");
+ card.className="card";
+ card.innerHTML=`<span class="emoji">${item[0]}</span><b>${index+1}. ${item[1]}</b>`;
+ card.onclick=()=>showSurprise(index);
+ cards.appendChild(card);
+});
+
+function openGift(){
+ document.getElementById("gift").classList.add("open");
+ document.getElementById("giftHint").textContent="ইয়েই! তোমার উপহার খুলে গেছে! 🎉";
+ setTimeout(()=>{
+  welcome.classList.remove("active");
+  home.classList.add("active");
+  makeConfetti();
+ },900);
 }
 
-function showLetter(){$('mainLetter').classList.toggle('hidden');if(!$('mainLetter').classList.contains('hidden'))$('mainLetter').scrollIntoView({behavior:'smooth',block:'center'});}
-function openFeature(which){currentFeature=which;document.body.classList.add('feature-mode');$('featurePanel').classList.remove('hidden');$('featureTitle').textContent='';$('featureBody').innerHTML='';const p=$('featureBody');
-const add=(tag,txt,cls)=>{let e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;p.append(e);return e};
-const btn=(txt,fn)=>{let b=add('button',txt,'primary');b.onclick=fn;return b};
-const output=()=>add('div','','output');
-const messages={
-music:["Birthday Music 🎵","Tap the music button at the top to play a gentle original melody."],
-candle:["Make a Wish 🕯️","Think of a lovely wish, then tap the candle to blow it out."] ,
-secret:["A Secret Note 🔐","A little reminder: you are special, your dreams matter, and you deserve beautiful things. ♡"],
-fireworks:["Your Sky of Sparkles 🎆","Tap below and let the sky celebrate you!"],
-magic:["A Little Magic 🦋","Make the page bloom with hearts, flowers and sparkles."],
-random:["A Wish for You 💌","Tap for a fresh birthday wish."],
-final:["The Grand Surprise 🎁","One last wish, made just for you."]
-};
-if(messages[which])$('featureTitle').textContent=messages[which][0];
-switch(which){
-case'music':$('featureTitle').textContent=messages.music[0];add('div','🎼','bigemoji');add('p',messages.music[1]);btn('PLAY / PAUSE MUSIC ♫',toggleMusic);break;
-case'candle':$('featureTitle').textContent=messages.candle[0];let cake=add('div','','cake3d');cake.innerHTML='<div class="cake-side"></div><div class="cake-top"></div><div class="icing"></div><div class="candle3d"></div><div class="flame3d"></div>';
-let c=add('div','🕯️','candle');let o=output();o.textContent='Your wish is safe here. ♡';c.onclick=()=>{c.classList.add('off');c.textContent='🌫️  🌫️  🌫️';o.textContent='Wish made! May something wonderful find its way to you. 💗';burst(35)};add('p','Tap the candles when you are ready.');break;
-case'secret':$('featureTitle').textContent=messages.secret[0];add('div','💌','bigemoji');let secret=add('div','A little note is waiting…','output');btn('UNLOCK MY NOTE',()=>{secret.textContent=messages.secret[2];burst(18)});break;
-case'fireworks':$('featureTitle').textContent=messages.fireworks[0];add('div','🌙✨','bigemoji');btn('LIGHT UP THE SKY',()=>burst(90));break;
-case'magic':$('featureTitle').textContent=messages.magic[0];add('div','🦋🌸💗','bigemoji');btn('MAKE SOME MAGIC',()=>{burst(55);startFloaters()});break;
-case'random':$('featureTitle').textContent=messages.random[0];let r=output();r.textContent='A little wish is waiting…';btn('SHOW ME A WISH',()=>r.textContent=wishes[Math.floor(Math.random()*wishes.length)]);break;
-case'final':$('featureTitle').textContent=messages.final[0];add('div','🎂💗🎆','bigemoji');let f=add('div','Your birthday is a reminder that the world became a little brighter when you arrived. May the year ahead bring you joy, growth, and countless beautiful surprises. Happy Birthday, Mitu! ♡','output');btn('CELEBRATE!',()=>burst(100));break;
-case'scratch':$('featureTitle').textContent='Scratch & Reveal 🎀';add('p','Use your finger to rub the card and reveal the hidden message.');let cv=add('canvas');cv.id='scratch';cv.width=600;cv.height=180;let ctx=cv.getContext('2d');ctx.fillStyle='#d9c5ef';ctx.fillRect(0,0,600,180);ctx.fillStyle='#76578e';ctx.font='bold 32px Georgia';ctx.textAlign='center';ctx.fillText('RUB TO REVEAL ✨',300,100);ctx.globalCompositeOperation='destination-out';let drawing=false;function rub(e){if(!drawing)return;let rect=cv.getBoundingClientRect(),x=(e.clientX-rect.left)*600/rect.width,y=(e.clientY-rect.top)*180/rect.height;ctx.beginPath();ctx.arc(x,y,24,0,Math.PI*2);ctx.fill()}cv.addEventListener('pointerdown',e=>{drawing=true;cv.setPointerCapture(e.pointerId);rub(e)});cv.addEventListener('pointermove',rub);cv.addEventListener('pointerup',()=>drawing=false);add('div','You are a little ray of sunshine. Happy Birthday, Mitu! 💗','output');break;
-case'jar':$('featureTitle').textContent='Wish Jar 🫙';add('p','Tap the jar to pick a tiny wish.');let jar=add('div','🫙','jar'),j=output();j.textContent='A jar full of wishes for you.';jar.onclick=()=>{j.textContent=wishes[Math.floor(Math.random()*wishes.length)];jar.style.transform='rotate(12deg)';setTimeout(()=>jar.style.transform='',250)};break;
-case'quiz':$('featureTitle').textContent='Birthday Quiz 🧩';add('p','What should Mitu receive on her special day?');let q=output();[['A sky full of happiness','Correct! That is always worth wishing for. 💗'],['A mountain of homework','Nope! Today is for smiles. 😄'],['A sleepy alarm clock','Maybe another day! 🌷']].forEach(([a,b])=>{let x=add('button',a,'quizopt');x.onclick=()=>{q.textContent=b;burst(12)}});break;
-case'stars':$('featureTitle').textContent='Starry Sky ⭐';add('p','Tap the space below to make a new star shine.');let starbox=add('div','','output');starbox.style.minHeight='180px';starbox.style.fontSize='28px';starbox.textContent='✦     ✧      ✦';starbox.onclick=e=>{let s=document.createElement('span');s.textContent='✦ ';s.style.color=['#a77bb8','#e5a8cd','#8d83c7'][Math.floor(Math.random()*3)];starbox.append(s)};break;
-case'cookie':$('featureTitle').textContent='Fortune Cookie 🥠';let ck=add('div','🥠','bigemoji'),co=output();co.textContent='A little secret is tucked inside…';ck.onclick=()=>co.textContent=wishes[Math.floor(Math.random()*wishes.length)];btn('OPEN YOUR COOKIE',()=>ck.click());break;
-case'garden':$('featureTitle').textContent='Butterfly Garden 🌷';add('p','Tap the garden to let butterflies fly.');let g=add('div','🌷 🌼 🌸','output');g.style.fontSize='38px';g.onclick=()=>{burst(30);startFloaters()};btn('LET THEM FLY 🦋',()=>{burst(30);startFloaters()});break;
-case'compliments':$('featureTitle').textContent='20 Little Compliments 💗';let n=0,co2=output();co2.textContent='Tap to discover a little reason to smile.';btn('NEXT COMPLIMENT',()=>{co2.textContent=(n+1)+'. '+compliments[n%compliments.length];n++});break;
-case'door':$('featureTitle').textContent='The Magic Door 🚪';let door=add('div','🚪','bigemoji'),d=output();d.textContent='A little magic is on the other side.';door.onclick=()=>{door.textContent='🌈';d.textContent='Surprise! May your path be filled with color, wonder, and kind people. ♡';burst(35)};btn('OPEN THE DOOR',()=>door.click());break;
-case'game':$('featureTitle').textContent='Catch the Hearts 💞';add('p','Tap falling hearts to collect points. Play for 15 seconds!');let scoreText=add('h3','Score: 0');let zone=add('div','','');zone.id='heartzone';let start=btn('START GAME',()=>{if(heartTimer)clearInterval(heartTimer);score=0;scoreText.textContent='Score: 0';zone.innerHTML='';let end=Date.now()+15000;heartTimer=setInterval(()=>{if(Date.now()>end){clearInterval(heartTimer);heartTimer=null;zone.innerHTML+='';scoreText.textContent='Time! Final score: '+score+' 💗';return}let h=document.createElement('button');h.className='catch';h.textContent='💗';h.style.left=Math.random()*88+'%';h.style.animationDuration='2.8s';h.onclick=()=>{score++;scoreText.textContent='Score: '+score;h.remove()};zone.append(h);setTimeout(()=>h.remove(),2900)},450)});break;
-case'certificate':$('featureTitle').textContent='A Special Birthday Certificate 🏆';let cert=add('div','','certificate');cert.innerHTML='<div class="kicker">Officially Wonderful</div><div style="font-size:45px">🏆</div><h2>Birthday Star</h2><p>This certificate is lovingly presented to</p><h1 style="font-size:42px">Mitu ♡</h1><p>For being uniquely you and making the world a little brighter.</p><b>Happy Birthday!</b><p>✦ Pink skies • Lavender dreams • Endless wishes ✦</p>';btn('PRINT / SAVE CERTIFICATE',()=>window.print());break;
+function showSurprise(index){
+ current=index;
+ welcome.classList.remove("active");
+ home.classList.remove("active");
+ surprise.classList.add("active");
+
+ document.getElementById("sEmoji").textContent=surprises[index][0];
+ document.getElementById("sTitle").textContent=surprises[index][1];
+ document.getElementById("sText").textContent=surprises[index][2];
+
+ let extra=document.getElementById("extraAction");
+ if(extra) extra.remove();
+
+ if(index===5){
+  addAction("আজকের শুভবার্তা দেখো ✨",()=>{
+   document.getElementById("sText").textContent=
+   "আজ তোমার দিন! মন খুলে হাসো, নিজের যত্ন নাও, আর সুন্দর সময় কাটাও।";
+  });
+ }
+ if(index===8){
+  addAction("শুভকামনার জার খোলো 💝",()=>{
+   document.getElementById("sText").textContent=
+   "১. অনেক আনন্দ  ২. অফুরন্ত সুস্থতা  ৩. জীবনে অনেক সাফল্য! ❤️";
+  });
+ }
+ if(index===9){
+  addAction("উত্তর দেখো",()=>{
+   document.getElementById("sText").textContent=
+   "সঠিক উত্তর: মিতু! 🥳 আজকের সব আয়োজন তোমার জন্য।";
+  });
+ }
+ if(index===11){
+  addAction("মিষ্টি শুভেচ্ছা নাও 🍬",()=>{
+   document.getElementById("sText").textContent=
+   "তোমার প্রতিটি দিন হোক মিষ্টি, সুন্দর আর আনন্দে ভরা!";
+  });
+ }
+ if(index===15){
+  addAction("খেলা শুরু করো 🎮",()=>{
+   document.getElementById("sText").textContent=
+   "তোমার জন্য একটি মিশন: আজ অন্তত তিনবার মন খুলে হাসবে! 😄";
+  });
+ }
+ if(index===16){
+  makeConfetti();
+ }
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-const nav=document.createElement('div');
-nav.style.cssText='display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:18px auto 4px';
-const idx=featureOrder.indexOf(which);
-const prev=document.createElement('button');prev.className='soft';prev.textContent='← Previous';
-prev.onclick=()=>openFeature(featureOrder[(idx-1+featureOrder.length)%featureOrder.length]);
-const next=document.createElement('button');next.className='primary';next.textContent='Next Surprise →';
-next.onclick=()=>openFeature(featureOrder[(idx+1)%featureOrder.length]);
-nav.append(prev,next);p.append(nav);
-$('featurePanel').scrollIntoView({behavior:'smooth',block:'start'});
+
+function addAction(label,action){
+ const btn=document.createElement("button");
+ btn.id="extraAction";
+ btn.className="primary";
+ btn.textContent=label;
+ btn.onclick=action;
+ surprise.insertBefore(btn,surprise.querySelector(".back"));
 }
-function closeFeature(){document.body.classList.remove('feature-mode');$('featurePanel').classList.add('hidden');$('featureGrid').scrollIntoView({behavior:'smooth',block:'start'});}
-function burst(count=35){const box=$('effects');for(let i=0;i<count;i++){let e=document.createElement('span');e.textContent=['✦','♡','✧','✿','🎉'][Math.floor(Math.random()*5)];e.style.cssText=`position:absolute;left:${Math.random()*100}%;top:${Math.random()*75}%;font-size:${14+Math.random()*24}px;color:${['#d98fc2','#9c83ce','#f2b7d7'][i%3]};transition:transform 1.8s ease,opacity 1.8s ease`;box.append(e);requestAnimationFrame(()=>{e.style.transform=`translate(${(Math.random()-.5)*180}px,${(Math.random()-.5)*220}px) rotate(180deg)`;e.style.opacity='0'});setTimeout(()=>e.remove(),1900)}}
-function startFloaters(){const box=$('effects');for(let i=0;i<16;i++){let e=document.createElement('span');e.className='float';e.textContent=['♡','🎈','✧','🌸','🦋'][i%5];e.style.left=Math.random()*100+'%';e.style.animationDuration=(7+Math.random()*7)+'s';e.style.fontSize=(18+Math.random()*18)+'px';box.append(e);setTimeout(()=>e.remove(),15000)}}
-function toggleMusic(){if(musicOn){if(musicTimer)clearInterval(musicTimer);musicTimer=null;musicOn=false;$('musicBtn').textContent='♫ Play birthday music';return}try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();audioCtx.resume();musicOn=true;$('musicBtn').textContent='♫ Pause birthday music';let notes=[523.25,659.25,783.99,659.25,587.33,698.46,783.99,1046.5],i=0;const play=()=>{if(!musicOn)return;let osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=notes[i++%notes.length];gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.08,audioCtx.currentTime+.04);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.42);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.44)};play();musicTimer=setInterval(play,480)}catch(e){$('musicBtn').textContent='Music unavailable in this browser'}}
-const sky=$('sky');for(let i=0;i<38;i++){let s=document.createElement('span');s.className='star';s.textContent='✦';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';sky.append(s)}
+
+function showHome(){
+ surprise.classList.remove("active");
+ home.classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function nextSurprise(){
+ showSurprise((current+1)%surprises.length);
+}
+
+function previousSurprise(){
+ showSurprise((current-1+surprises.length)%surprises.length);
+}
+
+function makeConfetti(){
+ const colors=["#ff69ae","#a66bdf","#ffd166","#ff8cba","#ffffff"];
+ for(let i=0;i<65;i++){
+  const piece=document.createElement("div");
+  piece.style.position="fixed";
+  piece.style.left=Math.random()*100+"vw";
+  piece.style.top="-15px";
+  piece.style.width="8px";
+  piece.style.height="12px";
+  piece.style.background=colors[Math.floor(Math.random()*colors.length)];
+  piece.style.borderRadius="3px";
+  piece.style.zIndex="20";
+  piece.style.pointerEvents="none";
+  document.body.appendChild(piece);
+  const duration=2500+Math.random()*2500;
+  piece.animate([
+   {transform:"translateY(0) rotate(0deg)",opacity:1},
+   {transform:`translateY(${innerHeight+50}px) rotate(${Math.random()*900}deg)`,opacity:0}
+  ],{duration:duration,easing:"ease-in"});
+  setTimeout(()=>piece.remove(),duration);
+ }
+}
+
+// ভেসে থাকা রঙিন বেলুন
+const balloonColors=["#ff8ac4","#c69bff","#ffb86b","#9ee7df"];
+for(let i=0;i<12;i++){
+ const b=document.createElement("div");
+ b.className="balloon";
+ b.style.left=Math.random()*100+"vw";
+ b.style.background=balloonColors[i%balloonColors.length];
+ b.style.animationDelay=(Math.random()*12)+"s";
+ b.style.animationDuration=(10+Math.random()*9)+"s";
+ document.body.appendChild(b);
+}
+
 </script>
 </body>
 </html>
